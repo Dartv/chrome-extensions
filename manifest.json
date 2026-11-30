@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "JP Font Size",
+  "version": "1.0",
+  "description": "Enlarges Japanese characters only.",
+  "permissions": ["storage"],
+  "options_ui": { "page": "options.html", "open_in_tab": false },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["jp.css"],
+      "all_frames": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="jp.css">
+<p id="a">English text 日本語のテキスト, カタカナ and more 「括弧」。</p>
+<textarea id="t">入力欄はそのまま</textarea>
+<div id="d"></div>
+<script>
+  // Stub of chrome.storage for running outside the extension.
+  const listeners = [];
+  window.chrome = { storage: {
+    sync: { get: (d, cb) => cb({ scale: 1.5 }) },
+    onChanged: { addListener: (f) => listeners.push(f) },
+  } };
+</script>
+<script src="content.js"></script>
+<script>
+  document.getElementById('d').textContent = 'Dynamic 動的なテキスト';
+  setTimeout(() => {
+    const spans = [...document.querySelectorAll('.jp-big')].map(s => s.textContent);
+    console.assert(document.querySelector('#t .jp-big') === null, 'textarea touched');
+    console.assert(spans.includes('動的なテキスト'), 'dynamic not wrapped');
+    console.assert(document.getElementById('a').textContent.startsWith('English text 日本語'), 'text changed');
+    const size = () => getComputedStyle(document.querySelector('.jp-big')).fontSize;
+    console.assert(size() === '24px', 'stored scale not applied: ' + size());
+    listeners.forEach((f) => f({ scale: { newValue: 2 } }));
+    console.assert(size() === '32px', 'live update failed: ' + size());
+    document.title = 'RESULT ' + JSON.stringify(spans);
+  }, 50);
+</script>

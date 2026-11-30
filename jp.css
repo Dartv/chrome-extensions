@@ -1,0 +1,2 @@
+/* --jp-big-scale is set by content.js from the options page. */
+.jp-big { font-size: var(--jp-big-scale, 1.3em); }
