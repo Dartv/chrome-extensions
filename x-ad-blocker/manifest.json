@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "X Ad Blocker",
+  "version": "1.0.0",
+  "description": "Hides promoted posts (ads) on X / Twitter.",
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "css": ["hide-ads.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

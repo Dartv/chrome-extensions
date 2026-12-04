@@ -1,0 +1,4 @@
+/* Ads are the only timeline posts rendered without a <time> timestamp ("Ad" label instead). */
+[data-testid="cellInnerDiv"]:has(article[data-testid="tweet"]):not(:has(time)) {
+  display: none !important;
+}

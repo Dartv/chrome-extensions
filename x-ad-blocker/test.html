@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="hide-ads.css">
+<!-- Trimmed from a real ad cell: no <time>, "Ad from" label in the card. -->
+<div data-testid="cellInnerDiv" id="ad"><div data-testid="placementTracking">
+  <article data-testid="tweet"><div data-testid="User-Name"><a href="/FingerprintJS">Fingerprint</a></div>
+  <div data-testid="tweetText">Block bots in 10 lines of code.</div><a href="https://fingerprint.com/">Ad from fingerprint.com</a></article>
+</div></div>
+<div data-testid="cellInnerDiv" id="post">
+  <article data-testid="tweet"><div data-testid="User-Name"><a href="/someone">Someone</a> <a href="/someone/status/1"><time datetime="2026-12-04T00:00:00Z">1h</time></a></div>
+  <div data-testid="tweetText">A normal post.</div></article>
+</div>
+<div data-testid="cellInnerDiv" id="other"><h2>Who to follow</h2></div>
+<script>
+  const shown = id => getComputedStyle(document.getElementById(id)).display !== 'none';
+  const ok = !shown('ad') && shown('post') && shown('other');
+  document.title = ok ? 'PASS' : 'FAIL';
+  document.body.insertAdjacentHTML('afterbegin', `<h1>${document.title}</h1>`);
+</script>
